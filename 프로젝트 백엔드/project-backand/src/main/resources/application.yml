@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# ==========================================
+# 현재 사용 중인 H2 데이터베이스 설정 (개발/테스트용)
+# ==========================================
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# ==========================================
+# 향후 사용할 PostgreSQL 데이터베이스 설정
+# (PostgreSQL 장착 시 위의 H2 설정을 주석 처리하고 아래 주석을 해제하세요)
+# ==========================================
+# spring:
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/project
+#     driverClassName: org.postgresql.Driver
+#     username: projectt
+#     password: "1234"
+#   jpa:
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
