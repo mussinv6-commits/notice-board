@@ -1,5 +1,11 @@
+<script setup>
+
+</script>
+
 <template>
-  <div id="app">
-    <router-view />
-  </div>
+    <router-view/>
 </template>
+
+<style scoped>
+
+</style>
