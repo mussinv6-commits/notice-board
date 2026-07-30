@@ -1,0 +1,86 @@
+/* 회원가입 페이지 전용 디자인 코드를 여기에 다 적습니다 */
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.signup-container h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 500px;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f8f9fa;
+  text-align: left;
+  width: 130px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type="button"] {
+  width: 100%;
+  padding: 10px;
+  background-color: #42b983;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input[type="button"]:hover {
+  background-color: #3aa876;
+}
+/* 전체 화면 중앙 정렬 */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* 테이블과 로고를 한 덩어리로 묶어주는 박스 (테이블 폭과 동일하게 맞춤) */
+.form-wrapper {
+  width: 450px; /* 테이블 크기에 맞춤 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🟢 네이버 스타일 작은 로고 설정 */
+.logo-box {
+  display: flex;
+  justify-content: flex-start; /* 왼쪽 정렬 */
+  margin-bottom: 15px;
+}
+
+.logo-box img {
+  width: 95px;  /* 네이버처럼 쪼만하게 크기 축소! */
+  height: auto;
+}
