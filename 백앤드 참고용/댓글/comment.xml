@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        
+<mapper namespace="com.mbc.project.dao.CommentDao">
+
+    <!-- 특정 게시글의 댓글 목록 조회 -->
+    <select id="list" resultType="com.mbc.project.dto.CommentDto" parameterType="Long">
+        SELECT seq, board_seq as boardSeq, writerid as writerId, content, wdate
+        FROM comments
+        WHERE board_seq = #{boardSeq}
+        ORDER BY seq ASC
+    </select>
+
+    <!-- 댓글 작성 -->
+    <insert id="write" parameterType="com.mbc.project.dto.CommentDto" useGeneratedKeys="true" keyProperty="seq">
+        INSERT INTO comments (board_seq, writerid, content)
+        VALUES (#{boardSeq}, #{writerId}, #{content})
+    </insert>
+
+    <!-- 댓글 상세 조회 (검증용) -->
+    <select id="findById" parameterType="Long" resultType="com.mbc.project.dto.CommentDto">
+        SELECT seq, board_seq as boardSeq, writerid as writerId, content, wdate
+        FROM comments 
+        WHERE seq = #{seq}
+    </select>
+
+    <!-- 댓글 수정 (본인 댓글만) -->
+    <update id="update" parameterType="com.mbc.project.dto.CommentDto">
+        UPDATE comments 
+        SET content = #{content}
+        WHERE seq = #{seq} AND writerid = #{writerId}
+    </update>
+
+    <!-- 댓글 삭제 -->
+    <delete id="delete" parameterType="Long">
+        DELETE FROM comments 
+        WHERE seq = #{seq}
+    </delete>
+
+</mapper>

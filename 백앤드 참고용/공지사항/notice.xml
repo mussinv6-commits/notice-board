@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+
+    <!-- ========================================== -->
+    <!-- 2. 공지사항 (notice) -->
+    <!-- ========================================== -->
+
+    <!-- 공지사항 목록 조회 (최신순 정렬) -->
+    
+<mapper namespace="com.mbc.project.dao.NoticeDao">
+    <select id="allnotice" resultType="com.mbc.project.dto.NoticeDto">
+        select * from notice order by seq desc
+    </select>
+
+ 	<!-- 공지사항 등록 (ispinned가 넘어오지 않으면 DB 기본값 false 작동) -->
+	<insert id="addnotice" parameterType="com.mbc.project.dto.NoticeDto">
+		insert into notice(writerid, title, content, ispinned)	
+		values(#{writerId}, #{title}, #{content}, COALESCE(#{ispinned}, false))
+	</insert>
+	
+	<!-- 공지사항 상세 조회 -->
+	<select id="detailnotice" parameterType="Long" resultType="com.mbc.project.dto.NoticeDto">
+		select seq, writerid, title, content, readcount, ispinned, wdate
+		from notice
+		where seq=#{seq}
+	</select>
+	
+	<!-- 공지사항 조회수 증가 -->
+	<update id="updatenoticecount" parameterType="Long">
+		update notice
+		set readcount = readcount + 1
+		where seq=#{seq}
+	</update>
+
+	<!-- 공지사항 삭제 -->
+	<delete id="deletenotice" parameterType="Long">
+		delete from notice
+		where seq=#{seq}
+	</delete>
+	</mapper>
